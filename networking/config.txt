@@ -1,0 +1,8 @@
+LOND-host 69.101.0.1
+ZURI-host 69.102.0.1
+PARI-host 69.103.0.1
+GENE-host 69.104.0.1
+NEWY-host 69.105.0.1
+BOST-host 69.106.0.1
+ATLA-host 69.107.0.1
+MIAM-host 69.108.0.1
