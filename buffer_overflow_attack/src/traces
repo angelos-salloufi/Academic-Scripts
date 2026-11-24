@@ -1,0 +1,109 @@
+0x8049db5 <readString>: push   %ebp     # kaleite h readString kai ginontai oi 
+0x8049db6 <readString+1>: mov    %esp,%ebp      # diafores diergasies 
+0x8049db8 <readString+3>: sub    $0x48,%esp     # desmevei xoro gia  char buf...
+0x8049dbb <readString+6>: movl   $0x0,-0xc(%ebp) # i=0
+0x8049dc2 <readString+13>: mov    0x80e3434,%eax 
+0x8049dc7 <readString+18>: sub    $0xc,%esp # ginontai oi aparethtes diadikasies
+0x8049dca <readString+21>: push   %eax      # gia na klhthei h getc k kaleitai
+0x8049dcb <readString+22>: call   0x8059530 <getc>
+0x8049dd0 <readString+27>: add    $0x10,%esp      
+0x8049dd3 <readString+30>: mov    %eax,-0x10(%ebp) # return apo getc
+0x8049dd6 <readString+33>: cmpl   $0xffffffff,-0x10(%ebp)    # elegxos c==EOF
+0x8049dda <readString+37>: je     0x8049df4 <readString+63> 
+0x8049ddc <readString+39>: cmpl   $0xa,-0x10(%ebp)           # elegxos c=='\n'
+0x8049de0 <readString+43>: je     0x8049df4 <readString+63>
+0x8049de2 <readString+45>: mov    -0xc(%ebp),%eax   # ekxorhsh buf[i++]=c
+0x8049de5 <readString+48>: lea    0x1(%eax),%edx
+0x8049de8 <readString+51>: mov    %edx,-0xc(%ebp)
+0x8049deb <readString+54>: mov    -0x10(%ebp),%edx
+0x8049dee <readString+57>: mov    %dl,-0x40(%ebp,%eax,1)
+0x8049df2 <readString+61>: jmp    0x8049dc2 <readString+13> # ylopoihsh while(1),jump sthn arxh toy vroxou
+0x8049df4 <readString+63>: lea    -0x40(%ebp),%edx # telos tou while buf[i]=0
+0x8049df7 <readString+66>: mov    -0xc(%ebp),%eax
+0x8049dfa <readString+69>: add    %edx,%eax
+0x8049dfc <readString+71>: movb   $0x0,(%eax)
+0x8049dff <readString+74>: movl   $0x0,-0xc(%ebp) # i=0
+0x8049e06 <readString+81>: jmp    0x8049e21 <readString+108> # h for arxizei me sygkrish ara paei sto telos na kanei th sygrisei i<BUFSIZE
+0x8049e08 <readString+83>: mov    -0xc(%ebp),%edx # ekteleite h for kai oi entoles ths
+0x8049e0b <readString+86>: mov    0x8(%ebp),%eax
+0x8049e0e <readString+89>: add    %eax,%edx
+0x8049e10 <readString+91>: lea    -0x40(%ebp),%ecx
+0x8049e13 <readString+94>: mov    -0xc(%ebp),%eax
+0x8049e16 <readString+97>: add    %ecx,%eax
+0x8049e18 <readString+99>: movzbl (%eax),%eax
+0x8049e1b <readString+102>: mov    %al,(%edx)
+0x8049e1d <readString+104>: addl   $0x1,-0xc(%ebp) 
+0x8049e21 <readString+108>: cmpl   $0x2f,-0xc(%ebp) # elegxos an teliose h loop
+0x8049e25 <readString+112>: jle    0x8049e08 <readString+83> # repeat or no analoga
+0x8049e27 <readString+114>: nop       # teliose thn synarthsh, return
+0x8049e28 <readString+115>: leave  
+0x8049e29 <readString+116>: ret    
+
+
+
+ _______________________
+|      data section     |
+|-----------------------|
+|    address    |  data |
+|---------------|-------|
+|   0x80e3068   |   "3" |
+|_______________________|
+
+
+
+ _______________________
+|      bss section      |
+|-----------------------|
+|    address    |  data |
+|---------------|-------|
+|   0x80e42e0   |  name |
+|_______________________|
+
+
+
+
+
+ _______________________
+|      stack frame      |______________________________  
+|-----------------------|                              |
+|τοπικες μεταβλ.|  data | address                      |
+|---------------|-------|------------------------------|
+| buffer        |  name |esp 0xbffffae0  ebp 0xbffffb28|(name e.g. AGGELOS)
+|               |       |return address(esp):0xbffffb20|(το return address ειναι 0x08049e72)
+|_______________________|______________________________| 
+
+input παραμετροι:name , απο ebp εως return address
+
+σχεδιο στοιβας:
+function
+------------------
+input παραμετροι
+------------------
+return address
+------------------
+ebp
+------------------
+buffer
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
