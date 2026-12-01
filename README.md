@@ -1,1 +1,1 @@
-This repo contains academic scripts/work I made for varying purposes over the years
+This repo contains academic scripts/work I did for varying purposes over the years for UOC
